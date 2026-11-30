@@ -11,8 +11,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-# basr
-
+# basr <a href="http://basille.github.io/basr/"><img src="man/figures/logo.png" align="right" height="139" alt="basr website" /></a>
 
 The package `basr` is a collection of basic functions that I find mostly useful
 for myself.

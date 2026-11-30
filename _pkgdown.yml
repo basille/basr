@@ -2,11 +2,9 @@ url: http://basille.github.io/basr/
 template:
   bootstrap: 5
 reference:
-- title: Basic, but Hopefully Useful, Functions
-- subtitle: Data management
-  desc: |
-    Functions to handle data from vectors and data frames.
-  contents:
+- title: Data management
+  desc:  Functions to handle data from vectors and data frames.
+- contents:
   - colNAs
   - extrange
   - kcut
@@ -14,36 +12,32 @@ reference:
   - nsubset
   - reclass
   - table
-- subtitle: Statistics
-  desc: |
-    Functions for statistical utilities.
-  contents:
+- title: Statistics
+  desc: Functions for statistical utilities.
+- contents:
   - confint
   - cv
   - se
   - round_sum
   - summaryIC
-- subtitle: Graphs
-  desc: |
-    Functions related to graphics.
-  contents:
+- title: Graphs
+  desc: Functions related to graphics.
+- contents:
   - dynamitePlot
   - getcolors
   - togray
-- subtitle: Package management
-  desc: |
-    Functions for package management.
-  contents:
+- title: Package management
+  desc: Functions for package management.
+- contents:
   - install_selected
   - q
   - save.image
   - loadpkglist
   - savepkglist
   - update_all_packages
-- subtitle: Utils
-  desc: |
-    Utilitary functions.
-  contents:
+- title: Utils
+  desc: Utilitary functions.
+- contents:
   - capwords
   - date_locale
   - init_httpgd
@@ -52,4 +46,3 @@ reference:
   - manual
   - session_info_md
   - writeFunction
-

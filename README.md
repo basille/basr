@@ -1,7 +1,8 @@
-# basr
 
-The package `basr` is a collection of basic functions that I wrote and collected
-for my own convenience — hopefully they can be useful for a wider audience.
+# basr <a href="http://basille.github.io/basr/"><img src="man/figures/logo.png" align="right" height="139" alt="basr website" /></a>
+
+The package `basr` is a collection of basic functions that I find mostly
+useful for myself.
 
 ## Installation
 
