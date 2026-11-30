@@ -76,7 +76,7 @@ session_info_md(language = "FR")
 #> |collate   |C                                                              |
 #> |ctype     |C.UTF-8                                                        |
 #> |tz        |UTC                                                            |
-#> |date      |2026-11-26                                                     |
+#> |date      |2026-11-30                                                     |
 #> |pandoc    |3.8.3 @ /opt/hostedtoolcache/pandoc/3.8.3/x64/ (via rmarkdown) |
 #> |quarto    |NA                                                             |
 #> 
@@ -84,7 +84,7 @@ session_info_md(language = "FR")
 #> 
 #> |Package     | Attaché | Version|       Date| lib| Source|
 #> |:-----------|:-------:|-------:|----------:|---:|------:|
-#> |basr        |    *    |   1.1.0| 2026-11-26| [1]|  local|
+#> |basr        |    *    |   1.1.0| 2026-11-30| [1]|  local|
 #> |knitr       |    *    |    1.52| 2026-09-06| [1]|   RSPM|
 #> |sessioninfo |    *    |   1.2.4| 2026-06-04| [1]|   RSPM|
 #> |R6          |         |   2.6.1| 2025-02-15| [1]|   RSPM|

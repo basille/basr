@@ -43,7 +43,7 @@ Mathieu Basille \<\email{mathieu@basille.org}\>
 ## Today written in French
 date_locale()
 #> Warning: OS reports request to set locale to "fr_FR.utf8" cannot be honored
-#> [1] "Thursday 26 November 2026"
+#> [1] "Monday 30 November 2026"
 
 ## Christmas 2000 written in French
 date_locale(as.Date("2000-12-25"))

@@ -1,8 +1,6 @@
 # Package index
 
-## Basic, but Hopefully Useful, Functions
-
-### Data management
+## Data management
 
 Functions to handle data from vectors and data frames.
 
@@ -21,7 +19,7 @@ Functions to handle data from vectors and data frames.
 - [`table()`](http://basille.github.io/basr/reference/table.md) :
   Modified table function to handle NAs
 
-### Statistics
+## Statistics
 
 Functions for statistical utilities.
 
@@ -37,7 +35,7 @@ Functions for statistical utilities.
 - [`summaryIC()`](http://basille.github.io/basr/reference/summaryIC.md)
   : Summary of AIC/BIC
 
-### Graphs
+## Graphs
 
 Functions related to graphics.
 
@@ -49,7 +47,7 @@ Functions related to graphics.
   [`togray()`](http://basille.github.io/basr/reference/togrey.md) :
   Convert continuous variable to grey levels
 
-### Package management
+## Package management
 
 Functions for package management.
 
@@ -67,7 +65,7 @@ Functions for package management.
 - [`update_all_packages()`](http://basille.github.io/basr/reference/update_all_packages.md)
   : Update user packages (CRAN and GitHub)
 
-### Utils
+## Utils
 
 Utilitary functions.
 

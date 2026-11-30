@@ -4,6 +4,7 @@
 
 ### New features
 
+- New logo.
 - `multiple`: Extract elements that appear multiple times.
 - `nsubset` now handles vectors and tables.
 - `round_sum`: Rounding that preserve sum.
