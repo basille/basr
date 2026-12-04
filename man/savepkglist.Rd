@@ -17,6 +17,12 @@ loadpkglist(file = ".Rpackages")
 packages, or from which to load it. The path is relative to the current
 working directory.}
 }
+\value{
+\code{attpkglist} returns a character vector with the list of
+attached packages (that are not from base R) or \code{NULL} if
+none. Other functions are called for side effects and do not return a
+value.
+}
 \description{
 Display, save or load the list of attached packages.
 }

@@ -32,12 +32,12 @@
 #' @param p.file The name of the file in which to save the list of attached
 #'     packages, or from which to load it. The path is relative to the current
 #'     working directory.
+#' @returns No return value, function called for side effects.
 #' @seealso \code{\link[utils]{savehistory}} to save the commands history, and
 #'     \code{\link{savepkglist}} to save the list of attached packages.
 #' @author R Core Team, modified by Mathieu Basille
 #'     <\email{mathieu@@basille.org}>
 #' @export
-#' @returns NULL
 #' @examples
 #' \dontrun{
 #' ## Save the current workspace in file '.RData' together with the history in

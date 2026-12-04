@@ -141,7 +141,8 @@ plot.confint <- function(x, mar = c(5, 7, 3, 1) + 0.1, col = NULL,
     else if (is.null(col))
         col <- gray(0.3)
     ## Set 'par("mar")'
-    par(mar = mar)
+    oldpar <- par(mar = mar)
+    on.exit(par(oldpar))
     ## Call a plot.default on 'ci' (adjust the y-limits to make it look
     ## more regular)
     plot.default(ci[, 3], 1:nrow(ci), xlim = range(ci), axes = FALSE,

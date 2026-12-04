@@ -21,6 +21,8 @@
 #' @export
 #' @examples
 #' \dontrun{
+#' cols <- getcolors(4)
+#'
 #' set.seed(1)
 #' n <- 100
 #' x <- seq(n)
@@ -30,14 +32,13 @@
 #' y4 <- cumsum(rnorm(n))
 #' ylim <- range(c(y1, y2, y3, y4))
 #'
-#' cols <- getcolors(4)
-#'
 #' plot(x, y1, ylim = ylim, t = "l", col = cols[1], lwd = 3, ylab = "")
 #' lines(x, y2, col = cols[2], lwd = 3)
 #' lines(x, y3, col = cols[3], lwd = 3)
 #' lines(x, y4, col = cols[4], lwd = 3)
 #' legend("topleft", legend = paste("y", 1:4, sep = ""), col = cols,
-#'     lwd = 3)}
+#'     lwd = 3)
+#' }
 #' @importFrom graphics axis box image layout lines locator mtext par polygon
 #' @importFrom grDevices colorRampPalette dev.new rgb
 getcolors <- function(n) {
@@ -54,7 +55,8 @@ getcolors <- function(n) {
     dev.new(width = 6, height = 6)
     layout(matrix(1:2, nrow = 2, ncol = 1), widths = c(6), heights = c(1.5,
         4.5))
-    op <- par(mar = c(1, 3, 2, 1))
+    oldpar <- par(mar = c(1, 3, 2, 1))
+    on.exit(par(oldpar))
     image(X, Y, Z, col = NA, xlab = "", ylab = "", xaxt = "n",
         yaxt = "n")
     for (i in seq(nrow(GRD))) {
@@ -83,6 +85,5 @@ getcolors <- function(n) {
         lines(x = c(1, 100), y = c(i, i), col = COLS[i], lwd = 4)
     }
     axis(2, at = seq(n))
-    par(op)
     COLS
 }

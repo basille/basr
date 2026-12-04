@@ -54,6 +54,9 @@ which to load it. The path is relative to the current working directory.}
 packages, or from which to load it. The path is relative to the current
 working directory.}
 }
+\value{
+No return value, function called for side effects.
+}
 \description{
 A modified version of \code{\link[base]{save.image}} that allows to save the
 commands history and the list of attached packages. See
@@ -71,5 +74,5 @@ save.image()}
 }
 \author{
 R Core Team, modified by Mathieu Basille
-<\email{mathieu@basille.org}>
+\if{html}{\out{<\email{mathieu@basille.org}>}}
 }

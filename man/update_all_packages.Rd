@@ -24,5 +24,5 @@ require("pak")
 update_all_packages()}
 }
 \author{
-Mathieu Basille <\email{mathieu@basille.org}>
+Mathieu Basille \if{html}{\out{<\email{mathieu@basille.org}>}}
 }

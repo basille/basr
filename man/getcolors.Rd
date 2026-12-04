@@ -34,6 +34,8 @@ x-axis.
 
 \examples{
 \dontrun{
+cols <- getcolors(4)
+
 set.seed(1)
 n <- 100
 x <- seq(n)
@@ -43,14 +45,13 @@ y3 <- cumsum(rnorm(n))
 y4 <- cumsum(rnorm(n))
 ylim <- range(c(y1, y2, y3, y4))
 
-cols <- getcolors(4)
-
 plot(x, y1, ylim = ylim, t = "l", col = cols[1], lwd = 3, ylab = "")
 lines(x, y2, col = cols[2], lwd = 3)
 lines(x, y3, col = cols[3], lwd = 3)
 lines(x, y4, col = cols[4], lwd = 3)
 legend("topleft", legend = paste("y", 1:4, sep = ""), col = cols,
-    lwd = 3)}
+    lwd = 3)
+}
 }
 \author{
 Marc in the box

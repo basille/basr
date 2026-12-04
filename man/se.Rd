@@ -40,5 +40,5 @@ variance and standard deviation.
 }
 \author{
 From the manual "An Introduction to R", modified by Mathieu Basille
-\if{html}{\out{<\email{mathieu@basille.org}>}}
+<\email{mathieu@basille.org}>
 }

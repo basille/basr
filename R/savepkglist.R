@@ -18,6 +18,10 @@
 #' @param file The name of the file in which to save the list of attached
 #'     packages, or from which to load it. The path is relative to the current
 #'     working directory.
+#' @returns \code{attpkglist} returns a character vector with the list of
+#'     attached packages (that are not from base R) or \code{NULL} if
+#'     none. Other functions are called for side effects and do not return a
+#'     value.
 #' @note To automatically load a \code{.Rpackages} list at startup, add this in
 #'     your \code{.Rprofile}:
 #'
@@ -30,7 +34,6 @@
 #' initialization at start of an R session).
 #' @author Mathieu Basille <\email{mathieu@@basille.org}>
 #' @export
-#' @returns NULL
 #' @examples
 #' \dontrun{
 #' ## Save the list of packages in file 'list.Rpackages':
@@ -38,7 +41,7 @@
 savepkglist <- function(file = ".Rpackages") {
     packages <- attpkglist()
     if (is.null(packages))
-        cat("no attached package to save")
+        message("No attached package to save")
     else cat(paste(packages, "
 ", sep = ""), file = file, sep = "")
 }

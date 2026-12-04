@@ -12,6 +12,9 @@ writeFunction(fun, file = NULL)
 \item{file}{A character string naming a file. By default, write the function
 in \code{<fun>.R} in the working directory.}
 }
+\value{
+No return value, function called for side effects.
+}
 \description{
 Prints a function to a file.
 }

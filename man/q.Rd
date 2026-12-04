@@ -24,6 +24,9 @@ completion.}
 
 \item{runLast}{Should ‘.Last()’ be executed?}
 }
+\value{
+No return value, function effectively quits R.
+}
 \description{
 A modified version of \code{\link[base]{q}}/\code{\link[base]{quit}} that
 allows to save the list of attached packages. See \code{\link[base]{quit}}

@@ -47,6 +47,9 @@ to the current setting of \code{cex} (which defaults to \code{1}).}
 
 \item{...}{Arguments to be passed to \code{barplot}.}
 }
+\value{
+No return value, function called for graphical output.
+}
 \description{
 Creates dynamite plots.
 }
@@ -66,14 +69,15 @@ errors <- c(0.25, 0.5, 0.33, 0.12)
 names <- paste("Trial", 1:4)
 sig <- c("a", "a", "b", "b")
 dynamitePlot(values, errors)
-par(mar = c(3, 5, 1, 1) + .1)
+oldpar <- par(mar = c(3, 5, 1, 1) + .1)
 dynamitePlot(values, errors, names.arg = names, significance = sig,
     ylab = "Values", sym = TRUE, cex.lab = 1.5, cex.axis = 1.2,
     cex.names = 1.2, cex.sig = 1.5, space = c(0, 0.2, 0.8, 0.2),
     lwd = 2, head = 0, col = c(grey(0.5), "white"), border = c(NA,
         "black"))
+par(oldpar)
 }
 \author{
 Samuel Brown, modified by Mathieu Basille
-<\email{mathieu@basille.org}>
+\if{html}{\out{<\email{mathieu@basille.org}>}}
 }

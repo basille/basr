@@ -74,17 +74,14 @@ session_info_md <- function(language = c("EN", "FR"), header_level = 2,
             lib_name <- "lib"
             source_name <- "Source"
     })
-    cat(paste0(header_main, " ", session_header, header_numb, "
-
-"))
+    cat(paste0(header_main, " ", session_header, header_numb, "\n\n"))
     sess <- sessioninfo::session_info()
     cat(paste0(header_second, " ", platform_header, header_numb))
     platform <- data.frame(setting = names(sess$platform),
         value = unlist(sess$platform))
     print(knitr::kable(platform, row.names = FALSE,
         col.names = c(setting_name, value_name)))
-    cat(paste0("
-", header_second, " ", packages_header, header_numb))
+    cat(paste0("\n", header_second, " ", packages_header, header_numb))
     flib <- function(x) ifelse(is.na(x), "?", as.integer(x))
     packages <- data.frame(package = sess$packages$package,
         attached = ifelse(sess$packages$attached, "*", ""),
@@ -100,14 +97,9 @@ session_info_md <- function(language = c("EN", "FR"), header_level = 2,
     print(knitr::kable(packages, row.names = FALSE, align = "lcrrrr",
         col.names = c(package_name, attached_name, version_name,
             date_name, lib_name, source_name)))
-    cat(paste0("
-**", library_header, "**
-
-"))
+    cat(paste0("\n**", library_header, "**\n\n"))
     cat(paste(sapply(seq_along(levels(sess$packages$library)), function(i) {
         paste0("* [", i, "] `", levels(sess$packages$library)[i], "`")
-    }), collapse = "
-"))
-    cat("
-")
+    }), collapse = "\n"))
+    cat("\n\n")
 }

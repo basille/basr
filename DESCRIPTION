@@ -1,7 +1,7 @@
 Package: basr
 Title: Basic, but Hopefully Useful, Functions
 Version: 1.1.0
-Date: 2026-11-30
+Date: 2026-12-04
 Authors@R: c(
     person("Mathieu", "Basille", email = "mathieu@basille.org",
         role = c("aut", "cre", "cph"),
@@ -15,9 +15,16 @@ Authors@R: c(
     person("Michael", "Hallquist", role = "ctb"),
     person("Mikhail", role = "ctb"),
     person("Samuel", "Brown", role = "ctb"))
-Description: Collection of basic functions for a variety of usage (data,
-    statistics, graphs, package management, utils), mostly for my own
-    convenience.
+Description: `basr` is a collection of basic tools for daily R usage. Functions
+    relate to data management (cutting into classes of equal size, extracting
+    elements that appear multiple times, subsetting objects based on value
+    frequency, reclassifying the values of a vector), statistics (computing
+    standard errors or coefficient of variation, rounding while preserving sum),
+    graphics (dynamite plots, color picker, gray scale), a simple session
+    package system (saving attached packages and loading them on startup) with
+    an opinionated list of selected packages, and utilitary functions
+    (capitilizing, printing dates in any locale, checking memory usage of saved
+    objects, formating `sessionInfo()` for Markdown).
 URL: https://github.com/basille/basr, http://basille.github.io/basr/
 Suggests:
     devtools,

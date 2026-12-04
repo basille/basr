@@ -11,6 +11,9 @@ mv(from, to)
 
 \item{to}{The new name, with or without quotes.}
 }
+\value{
+No return value, function called for side effects.
+}
 \description{
 Rename an R object.
 }

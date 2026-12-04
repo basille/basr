@@ -7,10 +7,10 @@
 #' @param height Initial plot height (pixels); defaults to
 #'     \code{getOption("httpgd.height")} or 720 pixels if its not available..
 #' @param asp If provided, forces height to be equal to \code{width*asp}.
+#' @returns No return value, function called for graphical output.
 #' @note Requires package \pkg{httpgd}.
 #' @author Mathieu Basille <\email{mathieu@@basille.org}>
 #' @export
-#' @returns NULL
 #' @examples
 #' \dontrun{
 #' ## Simply open a web graphic device and checks it in your browser:

@@ -19,6 +19,9 @@ init_httpgd(
 
 \item{asp}{If provided, forces height to be equal to \code{width*asp}.}
 }
+\value{
+No return value, function called for graphical output.
+}
 \description{
 Init a web graphic device from httpgd.
 }

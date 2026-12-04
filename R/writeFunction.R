@@ -5,9 +5,9 @@
 #' @param fun A function.
 #' @param file A character string naming a file. By default, write the function
 #'     in \code{<fun>.R} in the working directory.
+#' @returns No return value, function called for side effects.
 #' @author Mathieu Basille <\email{mathieu@@basille.org}>
 #' @export
-#' @returns NULL
 #' @examples
 #' \dontrun{
 #' f1 <- function(x) {

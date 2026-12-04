@@ -21,6 +21,7 @@
 #' @param cex.sig The magnification to be used for significance groups relative
 #'     to the current setting of \code{cex} (which defaults to \code{1}).
 #' @param ... Arguments to be passed to \code{barplot}.
+#' @returns No return value, function called for graphical output.
 #' @note Ben Bolker wrote an extensive discussion of the advantages and
 #'     disadvantages of dynamite plots here:
 #'     \url{http://emdbolker.wikidot.com/blog:dynamite}
@@ -30,19 +31,19 @@
 #'     \url{http://the-praise-of-insects.blogspot.ca/2012/04/dynamite-plots-in-r.html}
 #' @importFrom graphics arrows barplot par text
 #' @export
-#' @returns NULL
 #' @examples
 #' values <- c(1, 2, 5, 4)
 #' errors <- c(0.25, 0.5, 0.33, 0.12)
 #' names <- paste("Trial", 1:4)
 #' sig <- c("a", "a", "b", "b")
 #' dynamitePlot(values, errors)
-#' par(mar = c(3, 5, 1, 1) + .1)
+#' oldpar <- par(mar = c(3, 5, 1, 1) + .1)
 #' dynamitePlot(values, errors, names.arg = names, significance = sig,
 #'     ylab = "Values", sym = TRUE, cex.lab = 1.5, cex.axis = 1.2,
 #'     cex.names = 1.2, cex.sig = 1.5, space = c(0, 0.2, 0.8, 0.2),
 #'     lwd = 2, head = 0, col = c(grey(0.5), "white"), border = c(NA,
 #'         "black"))
+#' par(oldpar)
 dynamitePlot <- function(height, error, names.arg = NULL, significance = NA,
   ylim = c(0, maxLim), sym = FALSE, head = 0.7, lwd = par("lwd"),
   cex.sig = 1.2, ...) {

@@ -18,9 +18,9 @@
 #'     system, where relevant.  Conventionally ‘0’ indicates successful
 #'     completion.
 #' @param runLast Should ‘.Last()’ be executed?
+#' @returns No return value, function effectively quits R.
 #' @author Mathieu Basille <\email{mathieu@@basille.org}>
 #' @export
-#' @returns NULL
 #' @examples
 #' \dontrun{
 #' ## Quit with package list saved:
