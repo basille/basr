@@ -78,6 +78,10 @@ save.image(
   or from which to load it. The path is relative to the current working
   directory.
 
+## Value
+
+No return value, function called for side effects.
+
 ## See also
 
 [`savehistory`](https://rdrr.io/r/utils/savehistory.html) to save the
@@ -87,7 +91,7 @@ to save the list of attached packages.
 
 ## Author
 
-R Core Team, modified by Mathieu Basille \<<mathieu@basille.org>\>
+R Core Team, modified by Mathieu Basille \<\email{mathieu@basille.org}\>
 
 ## Examples
 

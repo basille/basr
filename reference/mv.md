@@ -18,6 +18,10 @@ mv(from, to)
 
   The new name, with or without quotes.
 
+## Value
+
+No return value, function called for side effects.
+
 ## Author
 
 Jean Lobry

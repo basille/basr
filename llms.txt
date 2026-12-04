@@ -1,7 +1,17 @@
 # basr
 
-The package `basr` is a collection of basic functions that I find mostly
-useful for myself.
+The package `basr` is a collection of basic tools for daily R usage.
+Functions relate to data management (cutting into classes of equal size,
+extracting elements that appear multiple times, subsetting objects based
+on value frequency, reclassifying the values of a vector), statistics
+(computing standard errors or coefficient of variation, rounding while
+preserving sum), graphics (dynamite plots, color picker, gray scale), a
+simple session package system (saving attached packages and loading them
+on startup) with an opinionated list of selected packages, and utilitary
+functions (capitilizing, printing dates in any locale, checking memory
+usage of saved objects, formating
+[`sessionInfo()`](https://rdrr.io/r/utils/sessionInfo.html) for
+Markdown).
 
 ## Installation
 

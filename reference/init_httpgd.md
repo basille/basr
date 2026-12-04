@@ -28,6 +28,10 @@ init_httpgd(
 
   If provided, forces height to be equal to `width*asp`.
 
+## Value
+
+No return value, function called for graphical output.
+
 ## Note
 
 Requires package httpgd.

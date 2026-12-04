@@ -45,7 +45,7 @@ A vector of colors of the same length as `x`.
 ## Author
 
 From Clement Calenge, modified by Mathieu Basille
-\<\email{mathieu@basille.org}\>
+\<<mathieu@basille.org>\>
 
 ## Examples
 

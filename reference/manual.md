@@ -39,7 +39,7 @@ Requires package devtools.
 
 ## Author
 
-Mathieu Basille \<\email{mathieu@basille.org}\>
+Mathieu Basille \<<mathieu@basille.org>\>
 
 ## Examples
 

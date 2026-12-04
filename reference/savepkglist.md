@@ -20,6 +20,12 @@ loadpkglist(file = ".Rpackages")
   or from which to load it. The path is relative to the current working
   directory.
 
+## Value
+
+`attpkglist` returns a character vector with the list of attached
+packages (that are not from base R) or `NULL` if none. Other functions
+are called for side effects and do not return a value.
+
 ## Details
 
 `attpkglist` simply lists all attached packages (i.e. not base

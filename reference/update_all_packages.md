@@ -19,7 +19,7 @@ Requires package pak.
 
 ## Author
 
-Mathieu Basille \<<mathieu@basille.org>\>
+Mathieu Basille \<\email{mathieu@basille.org}\>
 
 ## Examples
 

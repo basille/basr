@@ -44,7 +44,7 @@ A vector with the same length as `x`.
 
 ## Author
 
-Mathieu Basille \<<mathieu@basille.org>\>
+Mathieu Basille \<\email{mathieu@basille.org}\>
 
 ## Examples
 
@@ -79,7 +79,7 @@ reclass(bli, mat)
 blu <- rpois(1e6, 10)
 system.time(reclass(blu, c(3, 4), c(7, 3)))
 #>    user  system elapsed 
-#>   1.381   0.037   1.418 
+#>   1.911   0.054   1.965 
 
 ## Cases with NAs in x, from or to:
 bla[c(2, 4)] <- NA

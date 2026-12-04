@@ -68,6 +68,10 @@ dynamitePlot(
 
   Arguments to be passed to `barplot`.
 
+## Value
+
+No return value, function called for graphical output.
+
 ## Note
 
 Ben Bolker wrote an extensive discussion of the advantages and
@@ -80,7 +84,8 @@ disadvantages of dynamite plots here:
 
 ## Author
 
-Samuel Brown, modified by Mathieu Basille \<<mathieu@basille.org>\>
+Samuel Brown, modified by Mathieu Basille
+\<\email{mathieu@basille.org}\>
 
 ## Examples
 
@@ -91,10 +96,12 @@ names <- paste("Trial", 1:4)
 sig <- c("a", "a", "b", "b")
 dynamitePlot(values, errors)
 
-par(mar = c(3, 5, 1, 1) + .1)
+oldpar <- par(mar = c(3, 5, 1, 1) + .1)
 dynamitePlot(values, errors, names.arg = names, significance = sig,
     ylab = "Values", sym = TRUE, cex.lab = 1.5, cex.axis = 1.2,
     cex.names = 1.2, cex.sig = 1.5, space = c(0, 0.2, 0.8, 0.2),
     lwd = 2, head = 0, col = c(grey(0.5), "white"), border = c(NA,
         "black"))
+
+par(oldpar)
 ```

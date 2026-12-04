@@ -38,7 +38,7 @@ deviation.
 ## Author
 
 From the manual "An Introduction to R", modified by Mathieu Basille
-\<\email{mathieu@basille.org}\>
+\<<mathieu@basille.org>\>
 
 ## Examples
 

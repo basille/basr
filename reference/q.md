@@ -34,6 +34,10 @@ quit(save = "yes", savePackageList = TRUE, status = 0, runLast = TRUE)
 
   Should ‘.Last()’ be executed?
 
+## Value
+
+No return value, function effectively quits R.
+
 ## Details
 
 If `savePackageList`, the list of attached packages is automatically

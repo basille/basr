@@ -76,7 +76,7 @@ session_info_md(language = "FR")
 #> |collate   |C                                                              |
 #> |ctype     |C.UTF-8                                                        |
 #> |tz        |UTC                                                            |
-#> |date      |2026-11-30                                                     |
+#> |date      |2026-12-04                                                     |
 #> |pandoc    |3.8.3 @ /opt/hostedtoolcache/pandoc/3.8.3/x64/ (via rmarkdown) |
 #> |quarto    |NA                                                             |
 #> 
@@ -84,7 +84,7 @@ session_info_md(language = "FR")
 #> 
 #> |Package     | Attaché | Version|       Date| lib| Source|
 #> |:-----------|:-------:|-------:|----------:|---:|------:|
-#> |basr        |    *    |   1.1.0| 2026-11-30| [1]|  local|
+#> |basr        |    *    |   1.1.0| 2026-12-04| [1]|  local|
 #> |knitr       |    *    |    1.52| 2026-09-06| [1]|   RSPM|
 #> |sessioninfo |    *    |   1.2.4| 2026-06-04| [1]|   RSPM|
 #> |R6          |         |   2.6.1| 2025-02-15| [1]|   RSPM|
@@ -127,7 +127,7 @@ session_info_md(language = "FR")
 #> |rmarkdown   |         |    2.32| 2026-09-01| [1]|   RSPM|
 #> |rstudioapi  |         |  0.19.0| 2026-06-11| [1]|   RSPM|
 #> |sass        |         |   0.5.0| 2026-11-20| [1]|   RSPM|
-#> |systemfonts |         |   1.3.4| 2026-11-21| [1]|   RSPM|
+#> |systemfonts |         |   1.3.5| 2026-12-03| [1]|   RSPM|
 #> |textshaping |         |   1.1.0| 2026-11-20| [1]|   RSPM|
 #> |tibble      |         |   3.3.1| 2026-01-11| [1]|   RSPM|
 #> |unigd       |         |   0.2.0| 2026-02-16| [1]|   RSPM|
@@ -135,7 +135,7 @@ session_info_md(language = "FR")
 #> |vctrs       |         |   0.7.3| 2026-04-11| [1]|   RSPM|
 #> |whisker     |         |   0.4.1| 2022-12-05| [1]|   RSPM|
 #> |withr       |         |   3.0.3| 2026-06-19| [1]|   RSPM|
-#> |xfun        |         |    0.62| 2026-10-16| [1]|   RSPM|
+#> |xfun        |         |    0.63| 2026-11-30| [1]|   RSPM|
 #> |xml2        |         |   1.6.0| 2026-06-22| [1]|   RSPM|
 #> |yaml        |         |  2.3.12| 2025-12-10| [1]|   RSPM|
 #> 
@@ -144,4 +144,5 @@ session_info_md(language = "FR")
 #> * [1] `/home/runner/work/_temp/Library`
 #> * [2] `/opt/R/4.6.2/lib/R/site-library`
 #> * [3] `/opt/R/4.6.2/lib/R/library`
+#> 
 ```

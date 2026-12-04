@@ -19,6 +19,10 @@ writeFunction(fun, file = NULL)
   A character string naming a file. By default, write the function in
   `<fun>.R` in the working directory.
 
+## Value
+
+No return value, function called for side effects.
+
 ## Author
 
 Mathieu Basille \<\email{mathieu@basille.org}\>
