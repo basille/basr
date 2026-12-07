@@ -15,24 +15,23 @@ table(
 \arguments{
 \item{...}{One or more objects which can be interpreted as factors (including
 numbers or character strings), or a list (such as a data frame) whose
-components can be so interpreted. (For ‘as.table’, arguments passed to
-specific methods; for ‘as.data.frame’, unused.)}
+components can be so interpreted.}
 
-\item{exclude}{Levels to remove for all factors in ‘...’.  If it does not
-contain NA and ‘useNA’ is not specified, it implies ‘useNA = "ifany"’.
-See ‘Details’ for its interpretation for non-factor arguments.}
+\item{exclude}{Levels to remove for all factors in \code{...}.  See
+\code{Details} in the original \code{\link[base]{table}} function for its
+interpretation for non-factor arguments.}
 
 \item{useNA}{Whether to include \code{NA} values in the table.  Default is
 now \code{ifany}.}
 
 \item{dnn}{The names to be given to the dimensions in the result (the
-\emph{dimnames names}).}
+dimnames names).}
 
-\item{deparse.level}{Controls how the default ‘dnn’ is constructed. See
+\item{deparse.level}{Controls how the default \code{dnn} is constructed. See
 \code{\link[base]{table}} for details.}
 }
 \value{
-A \emph{contingency table}, an object of class ‘"table"’, an array of
+A contingency table, an object of class \code{"table"}, an array of
 integer values.
 }
 \description{
@@ -48,6 +47,5 @@ d
 table(d)
 }
 \author{
-R Core Team, modified by Mathieu Basille
-<\email{mathieu@basille.org}>
+R Core Team, modified by Mathieu Basille \email{mathieu@basille.org}
 }

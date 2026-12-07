@@ -36,13 +36,14 @@
 #' @seealso \code{\link[utils]{savehistory}} to save the commands history, and
 #'     \code{\link{savepkglist}} to save the list of attached packages.
 #' @author R Core Team, modified by Mathieu Basille
-#'     <\email{mathieu@@basille.org}>
+#'     \email{mathieu@@basille.org}
 #' @export
 #' @examples
-#' \dontrun{
+#' \donttest{
 #' ## Save the current workspace in file '.RData' together with the history in
 #' ## '.Rhistory' and the package list in '.Rpackages':
-#' save.image()}
+#' save.image()
+#' }
 #' @importFrom utils savehistory
 save.image <- function(file = ".RData", version = NULL, ascii = FALSE,
   compress = !ascii, safe = TRUE, hist = TRUE, h.file = ".Rhistory",

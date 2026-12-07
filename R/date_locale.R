@@ -11,7 +11,7 @@
 #'     \code{\link[base]{Sys.setlocale}} (see \code{\link[base]{locales}} for
 #'     details); defaults to \code{"fr_FR.utf8"}.
 #' @returns A character string with the date in user format and locale.
-#' @author Mathieu Basille <\email{mathieu@@basille.org}>
+#' @author Mathieu Basille \email{mathieu@@basille.org}
 #' @export
 #' @examples
 #' ## Today written in French

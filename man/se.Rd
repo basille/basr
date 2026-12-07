@@ -17,7 +17,7 @@ se(x, na.rm = FALSE)
 \item{na.rm}{Logical. Should missing values be removed?}
 }
 \value{
-A numeric.
+A single value with the standard error.
 }
 \description{
 This function computes the standard error (i.e. \code{sd / sqrt(n)}) of the
@@ -40,5 +40,5 @@ variance and standard deviation.
 }
 \author{
 From the manual "An Introduction to R", modified by Mathieu Basille
-<\email{mathieu@basille.org}>
+\email{mathieu@basille.org}
 }

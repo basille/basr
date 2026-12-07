@@ -56,7 +56,8 @@ default.}
 non-overlapping with zero.}
 }
 \value{
-A data frame providing the CI and coefficients.
+A data frame providing with columns giving lower and upper
+confidence limits as well the coefficient itself for each parameter.
 }
 \description{
 Modified version of the \code{\link[stats]{confint}} function, which displays
@@ -93,5 +94,5 @@ confint(fit, order = TRUE, groups = c(3, 1, 1, 1, 2), level = 0.9,
     plot = TRUE, add.signif = TRUE)
 }
 \author{
-Mathieu Basille \if{html}{\out{<\email{mathieu@basille.org}>}}
+Mathieu Basille \email{mathieu@basille.org}
 }

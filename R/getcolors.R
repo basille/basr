@@ -20,7 +20,7 @@
 #'     \url{http://menugget.blogspot.com/2013/01/choosing-colors-visually-with-getcolors.html}
 #' @export
 #' @examples
-#' \dontrun{
+#' if(interactive()){
 #' cols <- getcolors(4)
 #'
 #' set.seed(1)
@@ -55,8 +55,9 @@ getcolors <- function(n) {
     dev.new(width = 6, height = 6)
     layout(matrix(1:2, nrow = 2, ncol = 1), widths = c(6), heights = c(1.5,
         4.5))
-    oldpar <- par(mar = c(1, 3, 2, 1))
+    oldpar <- par(no.readonly = TRUE)
     on.exit(par(oldpar))
+    par(mar = c(1, 3, 2, 1))
     image(X, Y, Z, col = NA, xlab = "", ylab = "", xaxt = "n",
         yaxt = "n")
     for (i in seq(nrow(GRD))) {

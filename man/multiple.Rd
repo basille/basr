@@ -38,5 +38,5 @@ unique(nsubset(toto, 2, comp = "<"))
 unique(toto, na.rm = TRUE)
 }
 \author{
-Mathieu Basille \href{mailto:mathieu@basille.org}{mathieu@basille.org}
+Mathieu Basille \email{mathieu@basille.org}
 }

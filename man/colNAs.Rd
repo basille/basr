@@ -10,7 +10,8 @@ colNAs(x)
 \item{x}{A data frame.}
 }
 \value{
-A numeric vector.
+A numeric vector of length equal to the number of columns of the
+input data frame.
 }
 \description{
 Returns the number of NAs for each column of a data frame.
@@ -21,5 +22,5 @@ set.seed(123)
 colNAs(df)
 }
 \author{
-Mathieu Basille \if{html}{\out{<\email{mathieu@basille.org}>}}
+Mathieu Basille \email{mathieu@basille.org}
 }

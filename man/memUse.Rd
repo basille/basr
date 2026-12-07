@@ -40,6 +40,8 @@ decreasing?}
 A data frame of classe \code{memUse} providing object names, class
 and memory usage; or \code{0} if no object is present in the specified
 environment.
+
+The argument \code{x}, invisibly, as for all \code{print} methods.
 }
 \description{
 Show memory usage of saved objects.
@@ -62,5 +64,5 @@ memUse()$bytes
 }
 \author{
 Michael Hallquist, modified by Mathieu Basille
-<\email{mathieu@basille.org}>
+\email{mathieu@basille.org}
 }

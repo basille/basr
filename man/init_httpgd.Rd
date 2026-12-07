@@ -29,12 +29,13 @@ Init a web graphic device from httpgd.
 Requires package \pkg{httpgd}.
 }
 \examples{
-\dontrun{
+if(interactive()){
 ## Simply open a web graphic device and checks it in your browser:
 require("httpgd")
 init_httpgd()
-plot(1:10)}
+plot(1:10)
+}
 }
 \author{
-Mathieu Basille \if{html}{\out{<\email{mathieu@basille.org}>}}
+Mathieu Basille \email{mathieu@basille.org}
 }

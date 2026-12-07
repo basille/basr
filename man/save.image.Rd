@@ -63,10 +63,11 @@ commands history and the list of attached packages. See
 \code{\link[base]{save.image}} for the function details.
 }
 \examples{
-\dontrun{
+\donttest{
 ## Save the current workspace in file '.RData' together with the history in
 ## '.Rhistory' and the package list in '.Rpackages':
-save.image()}
+save.image()
+}
 }
 \seealso{
 \code{\link[utils]{savehistory}} to save the commands history, and
@@ -74,5 +75,5 @@ save.image()}
 }
 \author{
 R Core Team, modified by Mathieu Basille
-\if{html}{\out{<\email{mathieu@basille.org}>}}
+\email{mathieu@basille.org}
 }

@@ -45,5 +45,5 @@ require("sessioninfo"); require("knitr")
 session_info_md(language = "FR")
 }
 \author{
-Mathieu Basille \if{html}{\out{<\email{mathieu@basille.org}>}}
+Mathieu Basille \email{mathieu@basille.org}
 }

@@ -17,8 +17,9 @@
 #'     used for the groups. See \code{\link[base]{split}}.
 #' @param plot Whether to plot the results.
 #' @param ... Further arguments passed to \code{points}.
-#' @returns A data frame providing the CI and coefficients.
-#' @author Mathieu Basille <\email{mathieu@@basille.org}>
+#' @returns A data frame providing with columns giving lower and upper
+#'     confidence limits as well the coefficient itself for each parameter.
+#' @author Mathieu Basille \email{mathieu@@basille.org}
 #' @export
 #' @examples
 #' ## Example of linear model

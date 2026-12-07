@@ -29,12 +29,11 @@ reference:
 - title: Package management
   desc: Functions for package management.
 - contents:
-  - install_selected
+  - selected_packages
   - q
   - save.image
   - loadpkglist
   - savepkglist
-  - update_all_packages
 - title: Utils
   desc: Utilitary functions.
 - contents:

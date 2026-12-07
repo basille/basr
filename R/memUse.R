@@ -9,7 +9,7 @@
 #'     and memory usage; or \code{0} if no object is present in the specified
 #'     environment.
 #' @author Michael Hallquist, modified by Mathieu Basille
-#'     <\email{mathieu@@basille.org}>
+#'     \email{mathieu@@basille.org}
 #' @section Original URL: \url{https://stackoverflow.com/a/9839949}. See also
 #'     the complete Stack Overflow thread:
 #'     \url{https://stackoverflow.com/questions/1358003/tricks-to-manage-the-available-memory-in-an-r-session}
@@ -59,6 +59,7 @@ memUse <- function(pos = 1, pattern) {
 #' @param n A single integer, giving the number of objects to display.
 #' @param bytes Logical. Whether to display the raw size in bytes.
 #' @param ... Further arguments passed to or from other methods.
+#' @return The argument \code{x}, invisibly, as for all \code{print} methods.
 #' @rdname memUse
 #' @export
 #' @importFrom utils head

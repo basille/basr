@@ -20,7 +20,7 @@
 #' @param ... Further arguments passed to or from other methods.
 #' @return A subset of the same class as \code{x}.
 #' @export
-#' @author Mathieu Basille <mathieu@@basille.org>
+#' @author Mathieu Basille \email{mathieu@@basille.org}
 #' @examples
 #'
 #' ## Simples examples and NAs:

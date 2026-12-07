@@ -10,11 +10,12 @@
 #' @seealso \code{\link[stats]{var}} and \code{\link[stats]{sd}} for the
 #'     variance and standard deviation.
 #' @author From the manual "An Introduction to R", modified by Mathieu Basille
-#'     <\email{mathieu@@basille.org}>
+#'     \email{mathieu@@basille.org}
 #' @source Original URL:
 #'     \url{https://cran.r-project.org/doc/manuals/R-intro.html}
-#' @returns A numeric.
+#' @returns A single value with the standard error.
 #' @export
+#' @importFrom stats var
 #' @examples
 #' bla <- rnorm(1000, sd = 100)
 #' sd(bla)
@@ -24,7 +25,6 @@
 #' is.na(bla) <- 200:300
 #' sd(bla, na.rm = TRUE)
 #' se(bla, na.rm = TRUE)
-#' @importFrom stats var
 se <- function(x, na.rm = FALSE) {
     return(sqrt(var(x, na.rm = na.rm) / sum(!is.na(x))))
 }

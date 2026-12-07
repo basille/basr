@@ -19,12 +19,13 @@
 #'     completion.
 #' @param runLast Should ‘.Last()’ be executed?
 #' @returns No return value, function effectively quits R.
-#' @author Mathieu Basille <\email{mathieu@@basille.org}>
+#' @author Mathieu Basille \email{mathieu@@basille.org}
 #' @export
 #' @examples
-#' \dontrun{
+#' \donttest{
 #' ## Quit with package list saved:
-#' q()}
+#' q()
+#' }
 q <- function(save = "yes", savePackageList = TRUE, status = 0, runLast = TRUE) {
     if (save == "no")
         savePackageList <- FALSE

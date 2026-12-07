@@ -9,7 +9,8 @@
 
 ## Minor changes
 
-- `reclass` has a `na.fill` argument that replaces all non-specified values by
+- `recode` replaces `reclass` for better consistency with what it does.
+- `recode` has a `na.fill` argument that replaces all non-specified values by
   NA, which is `FALSE` by default.
 - `togray` is synonymous of `togrey`.
 - `quit` is synonymous of `q`.

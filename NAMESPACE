@@ -4,6 +4,7 @@ S3method(nsubset,data.frame)
 S3method(nsubset,default)
 S3method(nsubset,matrix)
 S3method(plot,confint)
+S3method(print,cvtest)
 S3method(print,memUse)
 export(attpkglist)
 export(capwords)
@@ -15,7 +16,6 @@ export(dynamitePlot)
 export(extrange)
 export(getcolors)
 export(init_httpgd)
-export(install_selected)
 export(kcut)
 export(loadpkglist)
 export(manual)
@@ -25,17 +25,17 @@ export(mv)
 export(nsubset)
 export(q)
 export(quit)
-export(reclass)
+export(recode)
 export(round_sum)
 export(save.image)
 export(savepkglist)
 export(se)
+export(selected_packages)
 export(session_info_md)
 export(summaryIC)
 export(table)
 export(togray)
 export(togrey)
-export(update_all_packages)
 export(writeFunction)
 importFrom(grDevices,
   colorRampPalette,
@@ -65,12 +65,13 @@ importFrom(graphics,
 )
 importFrom(stats,
   coef,
+  na.omit,
+  qchisq,
   quantile,
   var
 )
 importFrom(utils,
   head,
-  installed.packages,
   object.size,
   packageDescription,
   savehistory

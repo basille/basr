@@ -1,5 +1,3 @@
-#' Load or save the list of attached packages
-#'
 #' Display, save or load the list of attached packages.
 #'
 #' \code{attpkglist} simply lists all attached packages (i.e. not base
@@ -32,25 +30,26 @@
 #' \code{defaultPackages} option (see \code{\link[base]{options}} for this
 #' option; see also \code{\link[base]{Startup}} for more details about the
 #' initialization at start of an R session).
-#' @author Mathieu Basille <\email{mathieu@@basille.org}>
+#' @author Mathieu Basille \email{mathieu@@basille.org}
 #' @export
 #' @examples
-#' \dontrun{
+#' \donttest{
 #' ## Save the list of packages in file 'list.Rpackages':
-#' savepkglist(file = "list.Rpackages")}
+#' savepkglist(file = "list.Rpackages")
+#' }
 savepkglist <- function(file = ".Rpackages") {
     packages <- attpkglist()
     if (is.null(packages))
         message("No attached package to save")
-    else cat(paste(packages, "
-", sep = ""), file = file, sep = "")
+    else cat(paste(packages, collapse = "\n"), file = file, sep = "")
 }
 
 #' @rdname savepkglist
 #' @export
 #' @importFrom utils packageDescription
 #' @examples
-#' \dontrun{attpkglist()}
+#' ## Show the list of attached packages:
+#' attpkglist()
 attpkglist <- function() {
     package <- grep("^package:", search(), value = TRUE)
     keep <- sapply(package, function(x) x == "package:base" ||
@@ -67,7 +66,10 @@ attpkglist <- function() {
 #' @rdname savepkglist
 #' @export
 #' @examples
-#' \dontrun{loadpkglist()}
+#' \donttest{
+#' ## Load
+#' loadpkglist(file = "list.Rpackages")
+#' }
 loadpkglist <- function(file = ".Rpackages") {
     lapply(readLines(file), require, character.only = TRUE)
     return(invisible())

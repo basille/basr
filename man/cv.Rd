@@ -2,36 +2,50 @@
 % Please edit documentation in R/cv.R
 \name{cv}
 \alias{cv}
+\alias{print.cvtest}
 \title{Coefficient of variation}
 \usage{
 cv(
   x,
   na.rm = FALSE,
-  ci = FALSE,
+  conf.int = FALSE,
   conf.level = 0.95,
   method = c("mckaymod", "mckay", "naive")
 )
+
+\method{print}{cvtest}(x, digits = getOption("digits"), prefix = "\\t", ...)
 }
 \arguments{
-\item{x}{A numeric vector}
+\item{x}{An object of class \code{cvtest}.}
 
 \item{na.rm}{Logical.  Should missing values be removed?}
 
-\item{ci}{Logical. Should confidence intervals be computed?}
+\item{conf.int}{Logical. Should confidence intervals be computed?}
 
 \item{conf.level}{Confidence level of the interval.}
 
 \item{method}{The method to compute the confidence intervale. Either the
 naive (\code{naive}), the McKay (\code{mckay}) or the modified McKay
 (\code{mckaymod}, default) approximation.}
+
+\item{digits}{Number of significant digits to be used.}
+
+\item{prefix}{String, passed to \code{strwrap} for displaying the
+\code{method} component of the \code{cvtest} object.}
+
+\item{...}{Further arguments passed to or from other methods.}
 }
 \value{
-If \code{ci}, returns a list with the coefficient of variation. in
-the first element and the confidence interval in the second.
+If \code{conf.int = FALSE}, returns a single value with the
+coefficient of variation. If \code{conf.int = TRUE}, returns a list with
+the coefficient of variation in the first element, the confidence
+interval in the second and the method in the third.
+
+The argument \code{x}, invisibly, as for all \code{print} methods.
 }
 \description{
 Computes the coefficient of variation (i.e. \code{sd / mean}) of the values
-in \code{x}.  If \code{ci} is \code{TRUE} then confidence intervals are also
+in \code{x}.  If \code{conf.int = TRUE}, confidence intervals are also
 computed.
 }
 \section{Original URL (not available anymore)}{
@@ -43,7 +57,7 @@ computed.
 xx <- 1:10
 cv(xx)
 sd(xx)/mean(xx)
-cv(xx, ci = TRUE)
+cv(xx, conf.int = TRUE)
 }
 \references{
 Vangel, M. G. (1996) Confidence intervals for a normal

@@ -38,10 +38,11 @@ saved in a file \code{.Rpackages}. See \code{\link{savepkglist}} for more
 details.
 }
 \examples{
-\dontrun{
+\donttest{
 ## Quit with package list saved:
-q()}
+q()
+}
 }
 \author{
-Mathieu Basille \if{html}{\out{<\email{mathieu@basille.org}>}}
+Mathieu Basille \email{mathieu@basille.org}
 }

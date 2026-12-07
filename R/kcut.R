@@ -8,9 +8,11 @@
 #'     (\code{FALSE}), labels are constructed using simple integer codes; if
 #'     \code{NULL}, labels are build using \code{"(a,b]"} interval
 #'     notation. Alternatively, a custom vector of length \code{k} can be used.
-#' @returns A vector of k classes.
-#' @author Mathieu Basille <\email{mathieu@@basille.org}> and Emiel van Loon
+#' @returns A vector with the same lenght as \code{x} giving the \code{k}
+#'     classes for each element of \code{x}.
+#' @author Mathieu Basille \email{mathieu@@basille.org} and Emiel van Loon
 #' @export
+#' @importFrom stats quantile
 #' @examples
 #' bla <- rnorm(100)
 #' summary(bla)
@@ -18,7 +20,6 @@
 #' table(bli)
 #' head(kcut(bla, labels = NULL))
 #' head(kcut(bla, labels = LETTERS[1:10]))
-#' @importFrom stats quantile
 kcut <- function(x, k = 10, labels = FALSE) {
     ## Check that x is numeric
     if (!is.numeric(x))

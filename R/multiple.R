@@ -11,7 +11,7 @@
 #'     i.e. \code{NA} is considered a value of its own.
 #' @return An object of the same type of \code{x}, but with only the values that
 #'     appear several times.
-#' @author Mathieu Basille <mathieu@@basille.org>
+#' @author Mathieu Basille \email{mathieu@@basille.org}
 #' @export
 #' @examples
 #' (toto <- rep(c(1:4, NA), times = 1:5))

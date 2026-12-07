@@ -17,7 +17,8 @@ kcut(x, k = 10, labels = FALSE)
 notation. Alternatively, a custom vector of length \code{k} can be used.}
 }
 \value{
-A vector of k classes.
+A vector with the same lenght as \code{x} giving the \code{k}
+classes for each element of \code{x}.
 }
 \description{
 Cut a numeric vector into k classes of (roughly) equal size.
@@ -31,5 +32,5 @@ head(kcut(bla, labels = NULL))
 head(kcut(bla, labels = LETTERS[1:10]))
 }
 \author{
-Mathieu Basille \if{html}{\out{<\email{mathieu@basille.org}>}} and Emiel van Loon
+Mathieu Basille \email{mathieu@basille.org} and Emiel van Loon
 }

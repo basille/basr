@@ -19,7 +19,7 @@ No return value, function called for side effects.
 Prints a function to a file.
 }
 \examples{
-\dontrun{
+\donttest{
 f1 <- function(x) {
     ## Comment
     print(x)
@@ -31,5 +31,5 @@ file.remove("f1.R")
 f1(3)}
 }
 \author{
-Mathieu Basille \if{html}{\out{<\email{mathieu@basille.org}>}}
+Mathieu Basille \email{mathieu@basille.org}
 }

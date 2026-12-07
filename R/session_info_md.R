@@ -16,7 +16,7 @@
 #' @param sort_attached Logical; should attached packages be listed by
 #'     alphabetical order? Defaults to \code{"TRUE"}.
 #' @note Requires packages \pkg{sessioninfo} and \pkg{knitr}.
-#' @author Mathieu Basille <\email{mathieu@@basille.org}>
+#' @author Mathieu Basille \email{mathieu@@basille.org}
 #' @returns Session information formatted for Markdown.
 #' @examples
 #' ## Show session information formatted for Markdown in French:

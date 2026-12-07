@@ -106,5 +106,5 @@ table(bla$group)
 system.time(bli <- nsubset(bla, group, 25))
 }
 \author{
-Mathieu Basille \href{mailto:mathieu@basille.org}{mathieu@basille.org}
+Mathieu Basille \email{mathieu@basille.org}
 }

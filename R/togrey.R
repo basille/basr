@@ -12,7 +12,7 @@
 #'     progressive grey levels.
 #' @returns A vector of colors of the same length as \code{x}.
 #' @author From Clement Calenge, modified by Mathieu Basille
-#'     <\email{mathieu@@basille.org}>
+#'     \email{mathieu@@basille.org}
 #' @export
 #' @examples
 #' bla <- runif(10000)

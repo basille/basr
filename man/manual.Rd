@@ -2,7 +2,7 @@
 % Please edit documentation in R/manual.R
 \name{manual}
 \alias{manual}
-\title{Generate package reference manual}
+\title{Generate package reference manual.}
 \usage{
 manual(pkg = ".", path = NULL, preview = TRUE, overwrite = FALSE)
 }
@@ -10,7 +10,7 @@ manual(pkg = ".", path = NULL, preview = TRUE, overwrite = FALSE)
 \item{pkg}{Package description, can be path or package name.  See
 \code{\link[devtools]{as.package}} for more information.}
 
-\item{path}{Path in which to produce package.  If \code{NULL}, defaults to
+\item{path}{Path in which to produce the manual.  If \code{NULL}, defaults to
 the root directory of the package.}
 
 \item{preview}{Preview generated PDF file.}
@@ -27,11 +27,12 @@ Generate package reference manual.
 Requires package \pkg{devtools}.
 }
 \examples{
-\dontrun{
-## Generate reference manual for the package in the current folder:
+## Generate reference manual for the 'basr' package in the temp dir:
 require("devtools")
-manual()}
+manual(find.package("basr"), path = tempdir())
+## Clean file in temp dir:
+unlink(paste(tempdir(), "basr.pdf", sep = "/"))
 }
 \author{
-Mathieu Basille <\email{mathieu@basille.org}>
+Mathieu Basille \email{mathieu@basille.org}
 }

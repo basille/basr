@@ -33,7 +33,7 @@ x-axis.
 }
 
 \examples{
-\dontrun{
+if(interactive()){
 cols <- getcolors(4)
 
 set.seed(1)

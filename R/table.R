@@ -6,20 +6,18 @@
 #'
 #' @param ... One or more objects which can be interpreted as factors (including
 #'     numbers or character strings), or a list (such as a data frame) whose
-#'     components can be so interpreted. (For ‘as.table’, arguments passed to
-#'     specific methods; for ‘as.data.frame’, unused.)
-#' @param exclude Levels to remove for all factors in ‘...’.  If it does not
-#'     contain NA and ‘useNA’ is not specified, it implies ‘useNA = "ifany"’.
-#'     See ‘Details’ for its interpretation for non-factor arguments.
+#'     components can be so interpreted.
+#' @param exclude Levels to remove for all factors in \code{...}.  See
+#'     \code{Details} in the original \code{\link[base]{table}} function for its
+#'     interpretation for non-factor arguments.
 #' @param useNA Whether to include \code{NA} values in the table.  Default is
 #'     now \code{ifany}.
 #' @param dnn The names to be given to the dimensions in the result (the
-#'     _dimnames names_).
-#' @param deparse.level Controls how the default ‘dnn’ is constructed. See
+#'     dimnames names).
+#' @param deparse.level Controls how the default \code{dnn} is constructed. See
 #'     \code{\link[base]{table}} for details.
-#' @author R Core Team, modified by Mathieu Basille
-#'     <\email{mathieu@@basille.org}>
-#' @returns A _contingency table_, an object of class ‘"table"’, an array of
+#' @author R Core Team, modified by Mathieu Basille \email{mathieu@@basille.org}
+#' @returns A contingency table, an object of class \code{"table"}, an array of
 #'     integer values.
 #' @export
 #' @examples

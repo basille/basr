@@ -1,7 +1,7 @@
 #' Install a list of selected packages by theme
 #'
 #' Install a list of selected packages (from CRAN and GitHub) by theme (spatial,
-#' moveco, tidyverse, tidymodels, plotting, data, stats, utils).
+#' moveco, tidyverse, plotting, data, stats, utils).
 #'
 #' Here is the full list of packages:
 #'
@@ -45,7 +45,7 @@
 #' - ctmm: Continuous-Time Movement Modeling
 #' - dismo: Species Distribution Modeling
 #' - ecospat: Spatial Ecology Miscellaneous Methods
-#' - basille/hab: Habitat and movement functions
+#' - basille/mab: Habitat and movement functions
 #' - move: Visualizing and Analyzing Animal Track Data
 #' - picardis/nestR: Estimation of Bird Nesting from Tracking Data
 #' - rpostgis: R Interface to a 'PostGIS' Database
@@ -78,10 +78,6 @@
 #' - duckplyr: A drop-in replacement for dplyr, powered by DuckDB for speed.
 #' - glue: Interpreted String Literals
 #' - magrittr: A Forward-Pipe Operator for R
-#'
-#' @section Tidymodels:
-#'
-#' See \url{https://www.tidymodels.org/packages/}
 #'
 #' @section Plotting extra:
 #'
@@ -214,8 +210,6 @@
 #'     \code{TRUE}).
 #' @param tidyverse Logical, whether to install `tidyverse` packages (defaults
 #'     to \code{TRUE}).
-#' @param tidymodels Logical, whether to install `tidymodels` packages (defaults
-#'     to \code{FALSE}).
 #' @param plotting Logical, whether to install `plotting` packages (defaults to
 #'     \code{TRUE}).
 #' @param data Logical, whether to install `data` packages (defaults to
@@ -224,39 +218,42 @@
 #'     \code{TRUE}).
 #' @param utils Logical, whether to install `utils` packages (defaults to
 #'     \code{TRUE}).
+#' @param new.only Logical. If \code{TRUE}, only returns packages that are not
+#'     already installed.
 #' @note Requires package \pkg{pak}.
-#' @author Mathieu Basille <\email{mathieu@@basille.org}
+#' @author Mathieu Basille \email{mathieu@@basille.org}
 #' @export
 #' @returns (Invisibly) A data frame with information about the installed
 #'     package(s).
 #' @examples
-##' \dontrun{
-#' ## Install all packages (except 'tidymodels'):
-#' require("pak")
-#' install_selected()
+#' ## All packages
+#' selected_packages()
 #'
-#' ## Only install spatial packages:
-#' install_selected(spatial = TRUE, moveco = FALSE, tidyverse = FALSE, tidymodels = FALSE,
-#'     plotting = FALSE, data = FALSE, stats = FALSE, utils = FALSE)}
-#' @importFrom utils installed.packages
-install_selected <- function(spatial, moveco, tidyverse, tidymodels,
-  plotting, data, stats, utils) {
-    ## `pak` is required
-    if (!requireNamespace("pak", quietly = TRUE)) {
-        stop(
-            "Package \"pak\" must be installed to use this function.",
-            call. = FALSE
-        )
+#' ## Only spatial and moveco packages:
+#' selected_packages(spatial = TRUE, moveco = TRUE)
+#'
+#' \donttest{
+#' ## Install all packages:
+#' require("pak")
+#' pak::pkg_install(selected_packages())
+#' }
+selected_packages <- function(spatial, moveco, tidyverse, plotting, data,
+    stats, utils, new.only = FALSE) {
+    ## If all missing, then everything set to TRUE otherwise FALSE
+    if (all(missing(spatial), missing(moveco), missing(tidyverse),
+        missing(plotting), missing(data), missing(stats), missing(utils)))
+    {
+        spatial <- moveco <- tidyverse <- plotting <- data <- stats <-
+            utils <- TRUE
+    } else {
+        if (missing(spatial)) spatial <- FALSE
+        if (missing(moveco)) moveco <- FALSE
+        if (missing(tidyverse)) tidyverse <- FALSE
+        if (missing(plotting)) plotting <- FALSE
+        if (missing(data)) data <- FALSE
+        if (missing(stats)) stats <- FALSE
+        if (missing(utils)) utils <- FALSE
     }
-    ## Defaults
-    if (missing(spatial)) spatial <- TRUE
-    if (missing(moveco)) moveco <- TRUE
-    if (missing(tidyverse)) tidyverse <- TRUE
-    if (missing(tidymodels)) tidymodels <- FALSE
-    if (missing(plotting)) plotting <- TRUE
-    if (missing(data)) data <- TRUE
-    if (missing(stats)) stats <- TRUE
-    if (missing(utils)) utils <- TRUE
     ## Spatial packages https://cran.r-project.org/web/views/Spatial.html
     spatial.list <- c(
         "autoimage",        # Multiple Heat Maps for Projected Coordinates
@@ -297,19 +294,16 @@ install_selected <- function(spatial, moveco, tidyverse, tidymodels,
         "ctmm",             # Continuous-Time Movement Modeling
         "dismo",            # Species Distribution Modeling
         "ecospat",          # Spatial Ecology Miscellaneous Methods
-        "basille/hab",      # Habitat and movement functions
+        "basille/mab",      # Habitat and movement functions
         "move",             # Visualizing and Analyzing Animal Track Data
         "picardis/nestR",   # Estimation of Bird Nesting from Tracking Data
         "rpostgis",         # R Interface to a 'PostGIS' Database
         "sftrack"           # Modern Classes for Tracking and Movement Data
         ## "rpostgisLT"        # Managing Animal Movement Data with 'PostGIS' and R
     )
-    ## Tidyverse & Tidymodels
+    ## Tidyverse
     tidyverse.list <- c(
         "tidyverse"          # Easily Install and Load 'Tidyverse' Packages
-    )
-    tidymodels.list <- c(
-        "tidymodels"          # Easily Install and Load 'Tidymodels' Packages
     )
     ## Plotting extra
     plotting.list <- c(
@@ -437,12 +431,10 @@ install_selected <- function(spatial, moveco, tidyverse, tidymodels,
         "waldo"              # Find Differences Between R Objects
     )
     ## Full list of packages
-    packages.list <- data.frame(
-        full_name = c(
+    packages.list <- data.frame(full_name = c(
             if (spatial) spatial.list,
             if (moveco) moveco.list,
             if (tidyverse) tidyverse.list,
-            if (tidymodels) tidymodels.list,
             if (plotting) plotting.list,
             if (data) data.list,
             if (stats) stats.list,
@@ -452,15 +444,12 @@ install_selected <- function(spatial, moveco, tidyverse, tidymodels,
         sapply(packages.list$full_name, function(ll) {
             strsplit(ll, "/")[[1]][2]
         }), packages.list$full_name)
-    ## Installation of new packages (i.e. not previously installed):
-    packages.list$installed <- packages.list$package %in%
-        installed.packages()[, "Package"]
-    if (sum(packages.list$installed) != nrow(packages.list)) {
-        message(paste0("Installing packages (with dependencies):
-  ",
-            paste(packages.list$package[!packages.list$installed],
-                collapse = "
-  ")))
-        pak::pkg_install(packages.list$full_name[!packages.list$installed])
-    } else message("No new package to install.")
+    if (new.only) {
+        packages.installed <- find.package(packages.list$package, quiet = TRUE)
+        packages.installed <- sapply(strsplit(packages.installed, "/"),
+            function(ll) ll[length(ll)])
+        packages.list <- subset(packages.list, !(packages.list$package %in%
+                                                 packages.installed))
+    }
+    return(packages.list$full_name)
 }

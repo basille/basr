@@ -1,10 +1,14 @@
 # Submission
 
-* This is a **resubmission** for a new package. All comments from the initial
-  submission have been accounted for. See below responses to comments as well as
-  test environments, `R CMD check` results and downstream dependencies.
+* This is a **resubmission** for a new package. See below responses to comments
+  as well as test environments, `R CMD check` results and downstream
+  dependencies.
   
 ## Responses to comments
+
+Many thanks for this extensive review. I was not aware of the documentation
+provided through the CRAN cookbook, and this proved very useful. I have tried
+to account for all comments, as described here.
 
 > The Description field is intended to be a (one paragraph) description of what
 > the package does and why it may be useful. Please add more details about the
@@ -20,11 +24,14 @@ The Description is now extensive with respects to the package content.
 
 Done.
 
-\dontrun{} should only be used if the example really cannot be executed (e.g. because of missing additional software, missing API keys, ...) by the user. That's why wrapping examples in \dontrun{} adds the comment ("# Not run:") as a warning for the user. Does not seem necessary. Please replace \dontrun with \donttest.
+> \dontrun{} should only be used if the example really cannot be executed
+> (e.g. because of missing additional software, missing API keys, ...) by the
+> user. That's why wrapping examples in \dontrun{} adds the comment ("# Not
+> run:") as a warning for the user. Does not seem necessary. Please replace
+> \dontrun with \donttest.
 
-Please unwrap the examples if they are executable in < 5 sec, or replace dontrun{} with \donttest{}.
-
-For more details: <https://contributor.r-project.org/cran-cookbook/general_issues.html#structuring-of-examples> 
+Done: calls to \dontrun{} have been replaced by \donttest or if(interactive()){}
+when calling interactive plots.
 
 > You write information messages to the console that cannot be easily
 > suppressed. It is more R like to generate objects that can be used to extract
@@ -33,9 +40,11 @@ For more details: <https://contributor.r-project.org/cran-cookbook/general_issue
 > maybe stop()) if you really have to write text to the console. (except for
 > print, summary, interactive functions)
 
-Done. `savepkglist()` now only use `cat()` to print to a file;
-`session_info_md()` does print to the console on purpose (to pick the output in
-RMarkdown files).
+Done. Exceptions are: 
+- `savepkglist()` uses `cat(..., file = file)` to print to a file.
+- `session_info_md()` to print to the console on purpose (to pick the output in
+  RMarkdown files)
+- `print.*` functions.
 
 Please ensure that your functions do not write by default or in your examples/vignettes/tests in the user's home filespace (including the package directory and getwd()). This is not allowed by CRAN policies. Please omit any default path in writing functions. In your examples/vignettes/tests you can write to tempdir().
 For more details: <https://contributor.r-project.org/cran-cookbook/code_issues.html#writing-files-and-directories-to-the-home-filespace>
@@ -52,18 +61,20 @@ Done.
 
 Done. 
 
-Please do not install packages in your functions, examples or vignette. This can make the functions,examples and cran-check very slow.
-For more details: <https://contributor.r-project.org/cran-cookbook/code_issues.html#installing-software>
+> Please do not install packages in your functions, examples or vignette. This
+> can make the functions,examples and cran-check very slow.
 
-->  man/install_selected.Rd  
+Done. The function `install_selected()` has been replaced by
+`selected_packages()`, which simply returns a list of packages, that can be
+manually installed by the user with `pak::pkg_install()`.
 
-You are using installed.packages() in your code. As mentioned in the notes of installed.packages() help page, this can be very slow. Therefore do not use installed.packages().
+> You are using installed.packages() in your code. As mentioned in the notes of
+> installed.packages() help page, this can be very slow. Therefore do not use
+> installed.packages().
 
-You are using installed.packages():
-"This needs to read several files per installed package, which will be slow on Windows and on some network-mounted file systems. It will be slow when thousands of packages are installed, so do not use it to find out if a named package is installed (use find.package or system.file) nor to find out if a package is usable (call requireNamespace or require and check the return value) nor to find details of a small number of packages (use packageDescription)." [installed.packages() help page]
-For more details: <https://contributor.r-project.org/cran-cookbook/code_issues.html#calling-installed.packages>
-
--> R/install_selected.R ,  R/update_packages.R 
+Done: The function `selected_packages()` (which replaces `install_selected()`)
+now uses `find.package()` instead; the function `update_all_packages()` has been
+removed from the package.
 
 ## Test environments
 

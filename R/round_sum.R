@@ -13,7 +13,7 @@
 #' @author Initial function from josliber
 #'     (\url{https://stackoverflow.com/a/32544987}), improved by Mikhail
 #'     (\url{https://stackoverflow.com/a/35930285}), and further improved by
-#'     Mathieu Basille <mathieu@@basille.org>
+#'     Mathieu Basille \email{mathieu@@basille.org}
 #' @export
 #' @examples
 #' (toto <- c(1/3, 1/3, 1/3))

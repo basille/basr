@@ -3,8 +3,9 @@
 #' Returns the number of NAs for each column of a data frame.
 #'
 #' @param x A data frame.
-#' @returns A numeric vector.
-#' @author Mathieu Basille <\email{mathieu@@basille.org}>
+#' @returns A numeric vector of length equal to the number of columns of the
+#'     input data frame.
+#' @author Mathieu Basille \email{mathieu@@basille.org}
 #' @export
 #' @examples
 #' set.seed(123)

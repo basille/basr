@@ -4,7 +4,7 @@
 \alias{savepkglist}
 \alias{attpkglist}
 \alias{loadpkglist}
-\title{Load or save the list of attached packages}
+\title{Display, save or load the list of attached packages.}
 \usage{
 savepkglist(file = ".Rpackages")
 
@@ -24,12 +24,10 @@ none. Other functions are called for side effects and do not return a
 value.
 }
 \description{
-Display, save or load the list of attached packages.
-}
-\details{
 \code{attpkglist} simply lists all attached packages (i.e. not base
 packages).
-
+}
+\details{
 \code{savepkglist} saves the list of all attached packages in a file, with
 one package per line.
 
@@ -53,12 +51,17 @@ option; see also \code{\link[base]{Startup}} for more details about the
 initialization at start of an R session).
 }
 \examples{
-\dontrun{
+\donttest{
 ## Save the list of packages in file 'list.Rpackages':
-savepkglist(file = "list.Rpackages")}
-\dontrun{attpkglist()}
-\dontrun{loadpkglist()}
+savepkglist(file = "list.Rpackages")
+}
+## Show the list of attached packages:
+attpkglist()
+\donttest{
+## Load
+loadpkglist(file = "list.Rpackages")
+}
 }
 \author{
-Mathieu Basille \if{html}{\out{<\email{mathieu@basille.org}>}}
+Mathieu Basille \email{mathieu@basille.org}
 }
