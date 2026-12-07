@@ -10,15 +10,15 @@ reference:
   - kcut
   - multiple
   - nsubset
-  - reclass
+  - recode
   - table
 - title: Statistics
   desc: Functions for statistical utilities.
 - contents:
   - confint
   - cv
-  - se
   - round_sum
+  - se
   - summaryIC
 - title: Graphs
   desc: Functions related to graphics.
@@ -29,11 +29,11 @@ reference:
 - title: Package management
   desc: Functions for package management.
 - contents:
-  - selected_packages
+  - loadpkglist
   - q
   - save.image
-  - loadpkglist
   - savepkglist
+  - selected_packages
 - title: Utils
   desc: Utilitary functions.
 - contents:
