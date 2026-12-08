@@ -41,7 +41,7 @@ values that appear several times, i.e. that are actually duplicated.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">multiple</span><span class="op">(</span><span class="va">x</span>, single <span class="op">=</span> <span class="cn">FALSE</span>, na.rm <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">multiple</span><span class="op">(</span><span class="va">x</span>, single <span class="op">=</span> <span class="cn">FALSE</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -59,8 +59,8 @@ single time, i.e. the opposite of <code>multiple</code> (defaults to
 
 
 <dt id="arg-na-rm">na.rm<a class="anchor" aria-label="anchor" href="#arg-na-rm"></a></dt>
-<dd><p>Logical, whether to remove <code>NA</code>s. Defaults to <code>FALSE</code>,
-i.e. <code>NA</code> is considered a value of its own.</p></dd>
+<dd><p>Logical, whether to remove <code>NA</code>s. Defaults to <code>TRUE</code>,
+i.e. <code>NA</code>s are removed and not considered a value on their own.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -75,14 +75,17 @@ appear several times.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="op">(</span><span class="va">toto</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, <span class="cn">NA</span><span class="op">)</span>, times <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co">## Some random data</span></span></span>
+<span class="r-in"><span><span class="op">(</span><span class="va">toto</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, <span class="cn">NA</span><span class="op">)</span>, times <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [1]  1  2  2  3  3  3  4  4  4  4 NA NA NA NA NA</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">toto</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1]  1  2  3  4 NA</span>
 <span class="r-in"><span><span class="fu">multiple</span><span class="op">(</span><span class="va">toto</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  2  3  4 NA</span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="fu"><a href="nsubset.html">nsubset</a></span><span class="op">(</span><span class="va">toto</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="co"># `nsubset(x, 2)` keeps only values that occur at least twice</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2 3 4</span>
+<span class="r-in"><span><span class="co">## Equivalent to:</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="fu"><a href="nsubset.html">nsubset</a></span><span class="op">(</span><span class="va">toto</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="co"># `nsubset(x, 2)` keeps only values</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2 3 4</span>
+<span class="r-in"><span>                         <span class="co"># that occur at least twice</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Argument 'single'</span></span></span>
 <span class="r-in"><span><span class="fu">multiple</span><span class="op">(</span><span class="va">toto</span>, single <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
@@ -91,7 +94,7 @@ appear several times.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Argument 'na.rm'</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">toto</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">toto</span>, na.rm <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1]  1  2  3  4 NA</span>
 </code></pre></div>
     </div>
