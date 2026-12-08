@@ -46,10 +46,16 @@ Done. Exceptions are:
   RMarkdown files)
 - `print.*` functions.
 
-Please ensure that your functions do not write by default or in your examples/vignettes/tests in the user's home filespace (including the package directory and getwd()). This is not allowed by CRAN policies. Please omit any default path in writing functions. In your examples/vignettes/tests you can write to tempdir().
+> Please ensure that your functions do not write by default or in your
+> examples/vignettes/tests in the user's home filespace (including the package
+> directory and getwd()). This is not allowed by CRAN policies. Please omit any
+> default path in writing functions. In your examples/vignettes/tests you can
+> write to tempdir().
+
 For more details: <https://contributor.r-project.org/cran-cookbook/code_issues.html#writing-files-and-directories-to-the-home-filespace>
 
-Done for manual
+Done.
+(except for writeFunction default + savepkglist default)
 
 > Please make sure that you do not change the user's options, par or working
 > directory. If you really have to do so within functions, please ensure with an

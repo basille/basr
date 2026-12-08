@@ -21,6 +21,7 @@
 #'     integer values.
 #' @export
 #' @examples
+#' ## Random data with some NAs:
 #' d <- factor(rep(c("A", "B", "C"), 10), levels = c("A", "B", "C",
 #'     "D", "E"))
 #' is.na(d) <- 3:4

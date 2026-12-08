@@ -22,7 +22,6 @@
 #' @export
 #' @author Mathieu Basille \email{mathieu@@basille.org}
 #' @examples
-#'
 #' ## Simples examples and NAs:
 #' set.seed(42)
 #' bla <- rpois(100, 4)

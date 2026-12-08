@@ -1,6 +1,6 @@
 #' Prints a function to a file
 #'
-#' Prints a function to a file.
+#' Prints the code of a function to a text file.
 #'
 #' @param fun A function.
 #' @param file A character string naming a file. By default, write the function
@@ -9,24 +9,32 @@
 #' @author Mathieu Basille \email{mathieu@@basille.org}
 #' @export
 #' @examples
-#' \donttest{
 #' f1 <- function(x) {
-#'     ## Comment
-#'     print(x)
+#'     ## Simple function that returns x+1
+#'     x + 1
 #' }
-#' writeFunction(f1)
+#'
+#' ## Write function f1 in the session temporary directory:
+#' writeFunction(f1, file = paste0(tempdir(), "/f1.R"))
+#'
+#' ## Remove f1 from the workspace, and bringing it back from the saved file:
 #' rm(f1)
-#' source("f1.R")
-#' file.remove("f1.R")
-#' f1(3)}
-writeFunction <- function(fun, file = NULL) {
+#' source(paste0(tempdir(), "/f1.R"))
+#' f1(3)
+#'
+#' ## Clean up:
+#' unlink(paste0(tempdir(), "/f1.R"))
+writeFunction <- function(fun, file) {
     if (!is.function(fun))
         stop("fun should be a function")
     name <- deparse(substitute(fun))
-    if (is.null(file))
+    if (missing(file))
         connection <- file(paste0(name, ".R"))
     else connection <- file(file)
-    writeChar(paste0(name, " <- "), paste0(name, ".R"), eos = NULL)
-    dput(fun, connection)
+    writeChar(paste0(name, " <- ", paste(deparse(fun, control = "useSource"),
+        collapse = "\n"), "\n"), con = connection, eos = NULL)
+
+    ##     paste0(name, " <- "), con = connection, eos = NULL)
+    ## dput(fun, file = connection, control = "useSource")
     close(connection)
 }

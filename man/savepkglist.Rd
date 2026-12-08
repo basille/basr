@@ -10,7 +10,7 @@ savepkglist(file = ".Rpackages")
 
 attpkglist()
 
-loadpkglist(file = ".Rpackages")
+loadpkglist(file)
 }
 \arguments{
 \item{file}{The name of the file in which to save the list of attached
@@ -51,16 +51,14 @@ option; see also \code{\link[base]{Startup}} for more details about the
 initialization at start of an R session).
 }
 \examples{
-\donttest{
-## Save the list of packages in file 'list.Rpackages':
-savepkglist(file = "list.Rpackages")
-}
+## Save the list of packages in file 'list.Rpackages' in the session
+## temporary folder:
+savepkglist(file = paste0(tempdir(), "/list.Rpackages"))
+
+## Clean up:
+unlink(paste0(tempdir(), "/list.Rpackages"))
 ## Show the list of attached packages:
 attpkglist()
-\donttest{
-## Load
-loadpkglist(file = "list.Rpackages")
-}
 }
 \author{
 Mathieu Basille \email{mathieu@basille.org}

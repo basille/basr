@@ -33,15 +33,20 @@
 #' @author Mathieu Basille \email{mathieu@@basille.org}
 #' @export
 #' @examples
-#' \donttest{
-#' ## Save the list of packages in file 'list.Rpackages':
-#' savepkglist(file = "list.Rpackages")
-#' }
+#' ## Save the list of packages in file 'list.Rpackages' in the session
+#' ## temporary folder:
+#' savepkglist(file = paste0(tempdir(), "/list.Rpackages"))
+#'
+#' ## Clean up:
+#' unlink(paste0(tempdir(), "/list.Rpackages"))
 savepkglist <- function(file = ".Rpackages") {
     packages <- attpkglist()
-    if (is.null(packages))
+    if (is.null(packages)) {
         message("No attached package to save")
-    else cat(paste(packages, collapse = "\n"), file = file, sep = "")
+    } else {
+        cat(paste0(paste(packages, collapse = "\n"), "\n"),
+            file = file, sep = "")
+    }
 }
 
 #' @rdname savepkglist
@@ -65,12 +70,9 @@ attpkglist <- function() {
 
 #' @rdname savepkglist
 #' @export
-#' @examples
-#' \donttest{
-#' ## Load
-#' loadpkglist(file = "list.Rpackages")
-#' }
-loadpkglist <- function(file = ".Rpackages") {
+loadpkglist <- function(file) {
+    if (missing(file))
+        stop("'file' must be provided.")
     lapply(readLines(file), require, character.only = TRUE)
     return(invisible())
 }

@@ -65,7 +65,6 @@ frequency of the values (of the vector or a column of the table), and a type
 of inequality (less than and greater than).
 }
 \examples{
-
 ## Simples examples and NAs:
 set.seed(42)
 bla <- rpois(100, 4)

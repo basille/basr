@@ -51,7 +51,8 @@ to the current setting of \code{cex} (which defaults to \code{1}).}
 No return value, function called for graphical output.
 }
 \description{
-Creates dynamite plots.
+Creates dynamite plots, which are bar graphs used for numerical data with
+error bars giving the appearance of a dynamite plunger.
 }
 \note{
 Ben Bolker wrote an extensive discussion of the advantages and

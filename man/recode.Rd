@@ -40,7 +40,7 @@ recode(bla, c(3, 4), c("a", "b"), factor = TRUE)
 (bli <- rep(letters[1:5], 3))
 recode(bli, c("b", "d"), c(1, 2))
 
-## With a matrix of recodeification:
+## With a look-up matrix:
 (mat <- matrix(c("b", "d", 1, 2), ncol = 2))
 recode(bli, mat)
 
@@ -54,7 +54,6 @@ bla
 recode(bla, c(3, 4), c("a", NA))
 recode(bla, c(NA, 4), c("a", "b"))
 recode(bla, c(NA, 4), c("a", NA))
-
 }
 \author{
 Mathieu Basille \email{mathieu@basille.org}

@@ -1,6 +1,7 @@
 #' Dynamite Plots
 #'
-#' Creates dynamite plots.
+#' Creates dynamite plots, which are bar graphs used for numerical data with
+#' error bars giving the appearance of a dynamite plunger.
 #'
 #' @param height A vector of values describing the heights of the rectangular
 #'     bars which make up the plot.

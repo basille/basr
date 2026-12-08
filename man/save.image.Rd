@@ -63,11 +63,14 @@ commands history and the list of attached packages. See
 \code{\link[base]{save.image}} for the function details.
 }
 \examples{
-\donttest{
 ## Save the current workspace in file '.RData' together with the history in
-## '.Rhistory' and the package list in '.Rpackages':
-save.image()
-}
+## '.Rhistory' and the package list in '.Rpackages' in the session temporary
+## folder:
+save.image(file = paste0(tempdir(), "/.RData"), h.file = paste0(tempdir(),
+    "/.Rhistory"), p.file = paste0(tempdir(), "/.Rpackages"))
+
+## Clean up:
+unlink(paste0(tempdir(), c("/.RData", "/.Rhistory", "/.Rpackages")))
 }
 \seealso{
 \code{\link[utils]{savehistory}} to save the commands history, and

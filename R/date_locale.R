@@ -17,8 +17,9 @@
 #' ## Today written in French
 #' date_locale()
 #'
-#' ## Christmas 2000 written in French
-#' date_locale(as.Date("2000-12-25"))
+#' ## Christmas 2000 written in German
+#' date_locale(as.Date("2000-12-25"), format = "%A, %d. %B %Y",
+#'     locale = "de_DE.utf8")
 date_locale <- function(x =  Sys.Date(), format = "%A %d %B %Y",
   locale = "fr_FR.utf8") {
     current_locale <- Sys.getlocale("LC_TIME")

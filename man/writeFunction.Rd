@@ -4,7 +4,7 @@
 \alias{writeFunction}
 \title{Prints a function to a file}
 \usage{
-writeFunction(fun, file = NULL)
+writeFunction(fun, file)
 }
 \arguments{
 \item{fun}{A function.}
@@ -16,19 +16,24 @@ in \code{<fun>.R} in the working directory.}
 No return value, function called for side effects.
 }
 \description{
-Prints a function to a file.
+Prints the code of a function to a text file.
 }
 \examples{
-\donttest{
 f1 <- function(x) {
-    ## Comment
-    print(x)
+    ## Simple function that returns x+1
+    x + 1
 }
-writeFunction(f1)
+
+## Write function f1 in the session temporary directory:
+writeFunction(f1, file = paste0(tempdir(), "/f1.R"))
+
+## Remove f1 from the workspace, and bringing it back from the saved file:
 rm(f1)
-source("f1.R")
-file.remove("f1.R")
-f1(3)}
+source(paste0(tempdir(), "/f1.R"))
+f1(3)
+
+## Clean up:
+unlink(paste0(tempdir(), "/f1.R"))
 }
 \author{
 Mathieu Basille \email{mathieu@basille.org}

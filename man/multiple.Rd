@@ -4,7 +4,7 @@
 \alias{multiple}
 \title{Extract elements that appear multiple times}
 \usage{
-multiple(x, single = FALSE, na.rm = FALSE)
+multiple(x, single = FALSE, na.rm = TRUE)
 }
 \arguments{
 \item{x}{A vector.}
@@ -13,8 +13,8 @@ multiple(x, single = FALSE, na.rm = FALSE)
 single time, i.e. the opposite of \code{multiple} (defaults to
 \code{FALSE}).}
 
-\item{na.rm}{Logical, whether to remove \code{NA}s. Defaults to \code{FALSE},
-i.e. \code{NA} is considered a value of its own.}
+\item{na.rm}{Logical, whether to remove \code{NA}s. Defaults to \code{TRUE},
+i.e. \code{NA}s are removed and not considered a value on their own.}
 }
 \value{
 An object of the same type of \code{x}, but with only the values that
@@ -25,17 +25,20 @@ Similarly to \code{unique}, \code{multiple} returns a vector with only the
 values that appear several times, i.e. that are actually duplicated.
 }
 \examples{
+## Some random data
 (toto <- rep(c(1:4, NA), times = 1:5))
 unique(toto)
 multiple(toto)
-unique(nsubset(toto, 2)) # `nsubset(x, 2)` keeps only values that occur at least twice
+## Equivalent to:
+unique(nsubset(toto, 2)) # `nsubset(x, 2)` keeps only values
+                         # that occur at least twice
 
 ## Argument 'single'
 multiple(toto, single = TRUE)
 unique(nsubset(toto, 2, comp = "<"))
 
 ## Argument 'na.rm'
-unique(toto, na.rm = TRUE)
+unique(toto, na.rm = FALSE)
 }
 \author{
 Mathieu Basille \email{mathieu@basille.org}

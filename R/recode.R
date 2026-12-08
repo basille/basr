@@ -26,7 +26,7 @@
 #' (bli <- rep(letters[1:5], 3))
 #' recode(bli, c("b", "d"), c(1, 2))
 #'
-#' ## With a matrix of recodeification:
+#' ## With a look-up matrix:
 #' (mat <- matrix(c("b", "d", 1, 2), ncol = 2))
 #' recode(bli, mat)
 #'
@@ -40,7 +40,6 @@
 #' recode(bla, c(3, 4), c("a", NA))
 #' recode(bla, c(NA, 4), c("a", "b"))
 #' recode(bla, c(NA, 4), c("a", NA))
-#'
 recode <- function(x, from, to = NULL, na.fill = FALSE, factor = FALSE, ...) {
     ## Check that x is a vector
     if (!is.vector(x))

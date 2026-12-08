@@ -25,19 +25,19 @@ around the problem by adjusting values to preserve the sum.
 \examples{
 (toto <- c(1/3, 1/3, 1/3))
 sum(toto)
-#'
+
 ## Regular rounding:
 round(toto, 2)
 sum(round(toto, 2))
-#'
+
 ## Rounding preserving sum:
 round_sum(toto, 2)
 sum(round_sum(toto, 2))
-#'
+
 ## Be careful when pushed to the extremes:
 round(toto, 0)
 round_sum(toto, 0)
-#'
+
 ## Works also with negative 'digits' to round to powers of ten:
 (toto <- c(1/3, 1/3, 1/3)*1e6)
 round(toto, -2)

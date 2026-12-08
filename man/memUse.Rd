@@ -57,7 +57,7 @@ the complete Stack Overflow thread:
 rand <- rnorm(100)
 data(iris)
 foo <- function(x) print(x)
-##'
+
 ## Check memory usage (and raw numbers in bytes)
 memUse()
 memUse()$bytes

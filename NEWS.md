@@ -3,19 +3,23 @@
 ## New features
 
 - New logo.
+- `manual` removed from the package: Check `devtools::build_manual`.
 - `multiple`: Extract elements that appear multiple times.
 - `nsubset` now handles vectors and tables.
 - `round_sum`: Rounding that preserve sum.
+- `update_packages()` removed from the package (CRAN policy).
 
 ## Minor changes
 
+- `kcut`: Arguments 'labels' is now consistent with 'cut' (either NULL, FALSE,
+  or a character string of the same length than the number of intervals).
+- `multiple`: Argument `na.rm` set to `TRUE` by default.
 - `recode` replaces `reclass` for better consistency with what it does.
 - `recode` has a `na.fill` argument that replaces all non-specified values by
   NA, which is `FALSE` by default.
 - `togray` is synonymous of `togrey`.
 - `quit` is synonymous of `q`.
 - `q` has an explicit `savePackageList` argument, which is `TRUE` by default.
-- `update_all_packages` replaces `update_packages` to avoid conflicts.
 
 ## Bug fixes
 

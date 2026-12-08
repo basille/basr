@@ -31,4 +31,3 @@ capwords <- function(s, strict = FALSE) {
         collapse = " ")
     sapply(strsplit(s, split = " "), cap, USE.NAMES = !is.null(names(s)))
 }
-

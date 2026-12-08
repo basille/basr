@@ -18,8 +18,11 @@ No return value, function called for side effects.
 Rename an R object.
 }
 \examples{
+## Create a dummy object in the workspace:
 bla <- 2
 ls()
+
+## Rename and check it:
 mv(bla, bli)
 bli
 ls()

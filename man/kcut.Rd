@@ -4,32 +4,38 @@
 \alias{kcut}
 \title{Cut into classes of equal size}
 \usage{
-kcut(x, k = 10, labels = FALSE)
+kcut(x, k = 10, labels = NULL)
 }
 \arguments{
 \item{x}{Numeric vector to cut.}
 
 \item{k}{The number of classes.}
 
-\item{labels}{Labels for the levels of the resulting category. By default
-(\code{FALSE}), labels are constructed using simple integer codes; if
-\code{NULL}, labels are build using \code{"(a,b]"} interval
-notation. Alternatively, a custom vector of length \code{k} can be used.}
+\item{labels}{Labels for the levels of the resulting category. If \code{NULL}
+(default), labels are build using \code{"(a,b]"} interval notation; if
+\code{FALSE}, labels are constructed using simple integer
+codes. Alternatively, a custom vector of length \code{k} can be used.}
 }
 \value{
 A vector with the same lenght as \code{x} giving the \code{k}
 classes for each element of \code{x}.
 }
 \description{
-Cut a numeric vector into k classes of (roughly) equal size.
+Cut a numeric vector into k classes of (roughly) equal size, by increasing
+order.
 }
 \examples{
+## Some random data:
 bla <- rnorm(100)
 summary(bla)
-bli <- kcut(bla)
+
+## Cut in 10 groups:
+(bli <- kcut(bla))
 table(bli)
-head(kcut(bla, labels = NULL))
-head(kcut(bla, labels = LETTERS[1:10]))
+
+## Arguments 'labels':
+table(kcut(bla, labels = FALSE))
+table(kcut(bla, labels = LETTERS[1:10]))
 }
 \author{
 Mathieu Basille \email{mathieu@basille.org} and Emiel van Loon

@@ -28,6 +28,7 @@
 #' stats::confint(fit)
 #' ## Same results with modified function
 #' confint(fit)
+#'
 #' ## Argument 'level'
 #' stats::confint(fit, level = .9)
 #' confint(fit, level = .9)
@@ -40,8 +41,8 @@
 #' ## Argument 'parm'
 #' stats::confint(fit, "am")
 #' confint(fit, "am")
-#' ##'
-#' ## Plot of the results
+#'
+#' ## Plot the results
 #' plot(confint(fit, order = TRUE, groups = c(3, 1, 1, 1, 2)))
 #' confint(fit, order = TRUE, groups = c(3, 1, 1, 1, 2), plot = TRUE)
 #' confint(fit, order = TRUE, groups = c(3, 1, 1, 1, 2), plot = TRUE,

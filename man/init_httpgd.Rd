@@ -30,7 +30,7 @@ Requires package \pkg{httpgd}.
 }
 \examples{
 if(interactive()){
-## Simply open a web graphic device and checks it in your browser:
+## Simply open a web graphic device and check it in your browser:
 require("httpgd")
 init_httpgd()
 plot(1:10)

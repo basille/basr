@@ -89,6 +89,7 @@ print.cvtest <- function(x, digits = getOption("digits"), prefix = "\t", ...) {
     cat("\n")
     cat(strwrap(paste("Coefficient of variation computed with", x$method), prefix = prefix), sep = "\n")
     cat("\n")
+    cat(paste0("CV = ", format(x$statistic, digits = max(1L, digits - 2L)), "\n"))
     cat(format(100 * attr(x$conf.int, "conf.level")), " percent confidence interval:\n",
         " ", paste(format(x$conf.int[1:2], digits = digits),
             collapse = " "), "\n", sep = "")
