@@ -23,14 +23,14 @@
 #' @export
 #' @examples
 #' \donttest{
-#' ## Quit with package list saved:
+#' ## Quit with package list saved in '.Rpackages':
 #' q()
 #' }
 q <- function(save = "yes", savePackageList = TRUE, status = 0, runLast = TRUE) {
     if (save == "no")
         savePackageList <- FALSE
     if (savePackageList)
-        savepkglist()
+        savepkglist(file = ".Rpackages")
     base::quit(save, status, runLast)
 }
 

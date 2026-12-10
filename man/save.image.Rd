@@ -11,9 +11,9 @@ save.image(
   compress = !ascii,
   safe = TRUE,
   hist = TRUE,
-  h.file = ".Rhistory",
+  hist.file = ".Rhistory",
   pkglist = TRUE,
-  p.file = ".Rpackages"
+  pkg.file = ".Rpackages"
 )
 }
 \arguments{
@@ -44,13 +44,13 @@ but at the cost of using extra disk space during the save.}
 
 \item{hist}{Logical. Whether to save or not the commands history.}
 
-\item{h.file}{The name of the file in which to save the history, or from
+\item{hist.file}{The name of the file in which to save the history, or from
 which to load it. The path is relative to the current working directory.}
 
 \item{pkglist}{Logical. Whether to save or not the list of attached packages
 (default is \code{TRUE}).}
 
-\item{p.file}{The name of the file in which to save the list of attached
+\item{pkg.file}{The name of the file in which to save the list of attached
 packages, or from which to load it. The path is relative to the current
 working directory.}
 }
@@ -66,8 +66,8 @@ commands history and the list of attached packages. See
 ## Save the current workspace in file '.RData' together with the history in
 ## '.Rhistory' and the package list in '.Rpackages' in the session temporary
 ## folder:
-save.image(file = paste0(tempdir(), "/.RData"), h.file = paste0(tempdir(),
-    "/.Rhistory"), p.file = paste0(tempdir(), "/.Rpackages"))
+save.image(file = paste0(tempdir(), "/.RData"), hist.file = paste0(tempdir(),
+    "/.Rhistory"), pkg.file = paste0(tempdir(), "/.Rpackages"))
 
 ## Clean up:
 unlink(paste0(tempdir(), c("/.RData", "/.Rhistory", "/.Rpackages")))
@@ -77,6 +77,5 @@ unlink(paste0(tempdir(), c("/.RData", "/.Rhistory", "/.Rpackages")))
 \code{\link{savepkglist}} to save the list of attached packages.
 }
 \author{
-R Core Team, modified by Mathieu Basille
-\email{mathieu@basille.org}
+R Core Team, modified by Mathieu Basille \email{mathieu@basille.org}
 }

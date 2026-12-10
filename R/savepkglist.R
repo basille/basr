@@ -20,7 +20,8 @@
 #'     attached packages (that are not from base R) or \code{NULL} if
 #'     none. Other functions are called for side effects and do not return a
 #'     value.
-#' @note To automatically load a \code{.Rpackages} list at startup, add this in
+#' @note To automatically load a \code{.Rpackages} list (for instance saved by
+#'     \code{\link{save.image}} or \code{\link{q}}) at startup, add this in
 #'     your \code{.Rprofile}:
 #'
 #' \preformatted{### Load packages at the start of R if the package list exists
@@ -33,16 +34,25 @@
 #' @author Mathieu Basille \email{mathieu@@basille.org}
 #' @export
 #' @examples
+#' ## Show the list of attached packages:
+#' attpkglist()
+#'
 #' ## Save the list of packages in file 'list.Rpackages' in the session
 #' ## temporary folder:
 #' savepkglist(file = paste0(tempdir(), "/list.Rpackages"))
 #'
+#' ## What's in 'list.Rpackages'?
+#' readLines(con = paste0(tempdir(), "/list.Rpackages"))
+#'
 #' ## Clean up:
 #' unlink(paste0(tempdir(), "/list.Rpackages"))
-savepkglist <- function(file = ".Rpackages") {
+savepkglist <- function(file) {
     packages <- attpkglist()
+    if (missing(file)) {
+        stop("'file' must be specified.")
+    }
     if (is.null(packages)) {
-        message("No attached package to save")
+        message("No attached package to save.")
     } else {
         cat(paste0(paste(packages, collapse = "\n"), "\n"),
             file = file, sep = "")
@@ -52,9 +62,6 @@ savepkglist <- function(file = ".Rpackages") {
 #' @rdname savepkglist
 #' @export
 #' @importFrom utils packageDescription
-#' @examples
-#' ## Show the list of attached packages:
-#' attpkglist()
 attpkglist <- function() {
     package <- grep("^package:", search(), value = TRUE)
     keep <- sapply(package, function(x) x == "package:base" ||
@@ -78,7 +85,8 @@ loadpkglist <- function(file) {
 }
 
 .loadpkglist <- function() {
-    if (file.exists(".Rpackages"))
+    if (file.exists(".Rpackages")) {
         options(defaultPackages = unique(c(getOption("defaultPackages"),
             rev(readLines(".Rpackages")))))
+    }
 }

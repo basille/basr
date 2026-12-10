@@ -6,7 +6,7 @@
 \alias{loadpkglist}
 \title{Display, save or load the list of attached packages.}
 \usage{
-savepkglist(file = ".Rpackages")
+savepkglist(file)
 
 attpkglist()
 
@@ -39,7 +39,8 @@ packages are not installed, the function sends a warning.
 (see the Note below).
 }
 \note{
-To automatically load a \code{.Rpackages} list at startup, add this in
+To automatically load a \code{.Rpackages} list (for instance saved by
+\code{\link{save.image}} or \code{\link{q}}) at startup, add this in
 your \code{.Rprofile}:
 
 \preformatted{### Load packages at the start of R if the package list exists
@@ -51,14 +52,18 @@ option; see also \code{\link[base]{Startup}} for more details about the
 initialization at start of an R session).
 }
 \examples{
+## Show the list of attached packages:
+attpkglist()
+
 ## Save the list of packages in file 'list.Rpackages' in the session
 ## temporary folder:
 savepkglist(file = paste0(tempdir(), "/list.Rpackages"))
 
+## What's in 'list.Rpackages'?
+readLines(con = paste0(tempdir(), "/list.Rpackages"))
+
 ## Clean up:
 unlink(paste0(tempdir(), "/list.Rpackages"))
-## Show the list of attached packages:
-attpkglist()
 }
 \author{
 Mathieu Basille \email{mathieu@basille.org}

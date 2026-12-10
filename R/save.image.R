@@ -25,32 +25,31 @@
 #'     succeeds.  This preserves an existing workspace file if the save fails,
 #'     but at the cost of using extra disk space during the save.
 #' @param hist Logical. Whether to save or not the commands history.
-#' @param h.file The name of the file in which to save the history, or from
+#' @param hist.file The name of the file in which to save the history, or from
 #'     which to load it. The path is relative to the current working directory.
 #' @param pkglist Logical. Whether to save or not the list of attached packages
 #'     (default is \code{TRUE}).
-#' @param p.file The name of the file in which to save the list of attached
+#' @param pkg.file The name of the file in which to save the list of attached
 #'     packages, or from which to load it. The path is relative to the current
 #'     working directory.
 #' @returns No return value, function called for side effects.
 #' @seealso \code{\link[utils]{savehistory}} to save the commands history, and
 #'     \code{\link{savepkglist}} to save the list of attached packages.
-#' @author R Core Team, modified by Mathieu Basille
-#'     \email{mathieu@@basille.org}
+#' @author R Core Team, modified by Mathieu Basille \email{mathieu@@basille.org}
 #' @export
 #' @examples
 #' ## Save the current workspace in file '.RData' together with the history in
 #' ## '.Rhistory' and the package list in '.Rpackages' in the session temporary
 #' ## folder:
-#' save.image(file = paste0(tempdir(), "/.RData"), h.file = paste0(tempdir(),
-#'     "/.Rhistory"), p.file = paste0(tempdir(), "/.Rpackages"))
+#' save.image(file = paste0(tempdir(), "/.RData"), hist.file = paste0(tempdir(),
+#'     "/.Rhistory"), pkg.file = paste0(tempdir(), "/.Rpackages"))
 #'
 #' ## Clean up:
 #' unlink(paste0(tempdir(), c("/.RData", "/.Rhistory", "/.Rpackages")))
 #' @importFrom utils savehistory
 save.image <- function(file = ".RData", version = NULL, ascii = FALSE,
-  compress = !ascii, safe = TRUE, hist = TRUE, h.file = ".Rhistory",
-  pkglist = TRUE, p.file = ".Rpackages") {
+  compress = !ascii, safe = TRUE, hist = TRUE, hist.file = ".Rhistory",
+  pkglist = TRUE, pkg.file = ".Rpackages") {
     if (!is.character(file) || file == "")
         stop("'file' must be non-empty string")
     opts <- getOption("save.image.defaults")
@@ -83,12 +82,12 @@ save.image <- function(file = ".RData", version = NULL, ascii = FALSE,
                 outfile)
         }
     if (hist) {
-        history <- try(savehistory(file = h.file), silent = TRUE)
+        history <- try(savehistory(file = hist.file), silent = TRUE)
         if (inherits(history, "try-error"))
             warning(history)
     }
     if (pkglist) {
-        pkglist <- try(savepkglist(file = p.file), silent = TRUE)
+        pkglist <- try(savepkglist(file = pkg.file), silent = TRUE)
         if (inherits(pkglist, "try-error"))
             warning(pkglist)
     }

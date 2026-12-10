@@ -39,7 +39,7 @@ details.
 }
 \examples{
 \donttest{
-## Quit with package list saved:
+## Quit with package list saved in '.Rpackages':
 q()
 }
 }
